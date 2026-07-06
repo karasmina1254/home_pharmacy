@@ -1,0 +1,1169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dr. Mina Gaballah Pharmacy</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1e88e5;
+            --secondary: #43a047;
+            --accent: #ff9800;
+            --dark: #263238;
+            --light: #f8f9fa;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f4f7f9;
+            transition: background-color 0.3s, color 0.3s;
+        }
+        
+        body.dark {
+            background-color: #121212;
+            color: #e0e0e0;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Navigation */
+        nav {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        body.dark nav {
+            background: #1e1e1e;
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        body.dark .nav-links a {
+            color: #e0e0e0;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+        
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .icon-btn {
+            background: none;
+            border: none;
+            font-size: 1.4rem;
+            cursor: pointer;
+            color: #555;
+            transition: transform 0.3s;
+        }
+        
+        body.dark .icon-btn {
+            color: #bbb;
+        }
+        
+        .icon-btn:hover {
+            transform: scale(1.1);
+            color: var(--primary);
+        }
+        
+        .cart-count {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: var(--secondary);
+            color: white;
+            font-size: 0.7rem;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        /* Hero */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://picsum.photos/id/1015/1200/600') center/cover no-repeat;
+            color: white;
+            padding: 120px 0;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+        }
+        
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #1565c0;
+            transform: translateY(-3px);
+        }
+        
+        /* Sections */
+        section {
+            padding: 60px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--secondary);
+            border-radius: 2px;
+        }
+        
+        /* Categories */
+        .categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .category-card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        
+        body.dark .category-card {
+            background: #2a2a2a;
+        }
+        
+        .category-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+        
+        .category-card i {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        
+        /* Products */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .product-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        body.dark .product-card {
+            background: #252525;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+        
+        .product-img {
+            height: 200px;
+            background: #f0f0f0;
+            position: relative;
+        }
+        
+        body.dark .product-img {
+            background: #333;
+        }
+        
+        .product-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .discount-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #f44336;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: bold;
+        }
+        
+        .product-info {
+            padding: 1.2rem;
+        }
+        
+        .product-name {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        
+        .product-desc {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 1rem;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        body.dark .product-desc {
+            color: #bbb;
+        }
+        
+        .product-price {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 1rem;
+        }
+        
+        .current-price {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: var(--secondary);
+        }
+        
+        .old-price {
+            text-decoration: line-through;
+            color: #999;
+            font-size: 1rem;
+        }
+        
+        .product-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .btn-add {
+            flex: 1;
+            background: var(--secondary);
+            color: white;
+        }
+        
+        .btn-fav {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f1f1f1;
+            color: #666;
+        }
+        
+        body.dark .btn-fav {
+            background: #3a3a3a;
+            color: #ccc;
+        }
+        
+        /* Filters */
+        .filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            align-items: center;
+        }
+        
+        .filter-input, select {
+            padding: 10px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+        
+        body.dark .filter-input, body.dark select {
+            background: #333;
+            border-color: #555;
+            color: #eee;
+        }
+        
+        /* Cart Sidebar */
+        .cart-sidebar {
+            position: fixed;
+            top: 0;
+            right: -450px;
+            width: 420px;
+            height: 100%;
+            background: white;
+            box-shadow: -5px 0 20px rgba(0,0,0,0.2);
+            transition: right 0.4s cubic-bezier(0.32, 0.72, 0, 1);
+            z-index: 2000;
+            overflow-y: auto;
+        }
+        
+        body.dark .cart-sidebar {
+            background: #1e1e1e;
+        }
+        
+        .cart-sidebar.open {
+            right: 0;
+        }
+        
+        .cart-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        /* Product Modal */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 3000;
+        }
+        
+        .modal-content {
+            background: white;
+            max-width: 600px;
+            width: 90%;
+            border-radius: 16px;
+            overflow: hidden;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        
+        body.dark .modal-content {
+            background: #222;
+        }
+        
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #333;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 50px;
+            display: none;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            z-index: 4000;
+        }
+        
+        /* Footer */
+        footer {
+            background: #263238;
+            color: #ddd;
+            padding: 60px 0 30px;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+        }
+        
+        .loading {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 5000;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="container nav-container">
+            <div class="logo">
+                <i class="fas fa-pills"></i>
+                Dr. Mina Gaballah
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#shop">Shop</a></li>
+                <li><a href="#categories">Categories</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button onclick="toggleDarkMode()" class="icon-btn"><i class="fas fa-moon"></i></button>
+                <button onclick="showFavorites()" class="icon-btn"><i class="fas fa-heart"></i></button>
+                <button onclick="toggleCart()" class="icon-btn" style="position: relative;">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span id="cart-count" class="cart-count">0</span>
+                </button>
+                <a href="admin.html" class="btn btn-primary" style="font-size: 1rem; padding: 8px 20px;">Admin</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section id="home" class="hero">
+        <div class="container">
+            <h1>Welcome to Dr. Mina Gaballah Pharmacy</h1>
+            <p>Your trusted partner for health and wellness. Quality medicines, expert advice, and exceptional service.</p>
+            <a href="#shop" class="btn btn-primary">Shop Now</a>
+        </div>
+    </section>
+
+    <!-- Categories -->
+    <section id="categories">
+        <div class="container">
+            <h2 class="section-title">Shop by Category</h2>
+            <div class="categories" id="categories-grid">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Filters & Shop -->
+    <section id="shop">
+        <div class="container">
+            <h2 class="section-title">Featured Medicines</h2>
+            
+            <div class="filters">
+                <input type="text" id="search-input" placeholder="Search medicines..." class="filter-input" style="flex: 1; min-width: 250px;" onkeyup="filterProducts()">
+                <select id="category-filter" onchange="filterProducts()">
+                    <option value="">All Categories</option>
+                </select>
+                <select id="sort-select" onchange="filterProducts()">
+                    <option value="name-asc">Name A-Z</option>
+                    <option value="price-low">Price Low to High</option>
+                    <option value="price-high">Price High to Low</option>
+                </select>
+                <button onclick="resetFilters()" class="btn btn-primary" style="padding: 10px 20px;">Reset</button>
+            </div>
+            
+            <div class="products-grid" id="products-grid">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Best Sellers -->
+    <section style="background: #f8f9fa;">
+        <div class="container">
+            <h2 class="section-title">Best Sellers</h2>
+            <div class="products-grid" id="bestsellers-grid">
+                <!-- JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Offers -->
+    <section>
+        <div class="container">
+            <h2 class="section-title">Special Offers</h2>
+            <div class="products-grid" id="offers-grid">
+                <!-- JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" style="background: white;">
+        <div class="container">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;">
+                <div>
+                    <h2 style="font-size: 2.5rem; margin-bottom: 1.5rem;">About Dr. Mina Gaballah Pharmacy</h2>
+                    <p style="font-size: 1.1rem; color: #555;">Established with a mission to provide accessible healthcare, we combine quality pharmaceutical products with personalized service. Our team of licensed pharmacists is committed to your well-being.</p>
+                    <ul style="margin-top: 2rem; list-style: none;">
+                        <li style="margin: 12px 0; display: flex; align-items: center; gap: 12px;"><i class="fas fa-check-circle" style="color: var(--secondary);"></i> Licensed Pharmacists</li>
+                        <li style="margin: 12px 0; display: flex; align-items: center; gap: 12px;"><i class="fas fa-check-circle" style="color: var(--secondary);"></i> 24/7 Emergency Support</li>
+                        <li style="margin: 12px 0; display: flex; align-items: center; gap: 12px;"><i class="fas fa-check-circle" style="color: var(--secondary);"></i> Home Delivery Available</li>
+                    </ul>
+                </div>
+                <div style="background: #e3f2fd; padding: 2rem; border-radius: 16px;">
+                    <img src="https://picsum.photos/id/201/600/400" alt="Pharmacy Interior" style="width: 100%; border-radius: 12px;">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" style="background: #f8f9fa;">
+        <div class="container">
+            <h2 class="section-title">Get In Touch</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 3rem;">
+                <div>
+                    <h3>Contact Information</h3>
+                    <p><strong>Phone:</strong> +20 123 456 7890</p>
+                    <p><strong>WhatsApp:</strong> <a href="https://wa.me/201223278729" target="_blank">Chat with us</a></p>
+                    <p><strong>Email:</strong> info@dr-minagaballah.com</p>
+                    <p><strong>Address:</strong> 123 Health Street, Cairo, Egypt</p>
+                </div>
+                <div>
+                    <h3>Send us a message</h3>
+                    <form id="contact-form" onsubmit="handleContact(event)">
+                        <input type="text" placeholder="Your Name" required style="width: 100%; padding: 12px; margin-bottom: 12px; border-radius: 8px; border: 1px solid #ddd;">
+                        <input type="email" placeholder="Email" required style="width: 100%; padding: 12px; margin-bottom: 12px; border-radius: 8px; border: 1px solid #ddd;">
+                        <textarea placeholder="Message" rows="5" required style="width: 100%; padding: 12px; margin-bottom: 12px; border-radius: 8px; border: 1px solid #ddd;"></textarea>
+                        <button type="submit" class="btn btn-primary">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 3rem;">
+            <div>
+                <div class="logo" style="color: white; font-size: 1.6rem;">
+                    <i class="fas fa-pills"></i> Dr. Mina Gaballah
+                </div>
+                <p style="margin-top: 1rem;">Providing quality healthcare since 2005.</p>
+            </div>
+            <div>
+                <h4>Quick Links</h4>
+                <ul style="list-style: none; margin-top: 1rem;">
+                    <li><a href="#" style="color: #ddd; text-decoration: none;">Shop</a></li>
+                    <li><a href="#" style="color: #ddd; text-decoration: none;">Offers</a></li>
+                    <li><a href="admin.html" style="color: #ddd; text-decoration: none;">Admin Portal</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Opening Hours</h4>
+                <p>Sunday - Saturday: 8:00 AM - 11:00 PM</p>
+            </div>
+        </div>
+        <div style="text-align: center; margin-top: 3rem; padding-top: 2rem; border-top: 1px solid #444;">
+            &copy; 2026 Dr. Mina Gaballah Pharmacy. All Rights Reserved.
+        </div>
+    </footer>
+
+    <!-- Cart Sidebar -->
+    <div id="cart-sidebar" class="cart-sidebar">
+        <div class="cart-header">
+            <h3>Your Cart (<span id="sidebar-cart-count">0</span>)</h3>
+            <button onclick="toggleCart()" style="background:none; border:none; font-size:1.8rem; cursor:pointer;">&times;</button>
+        </div>
+        <div id="cart-items" style="padding: 1rem;"></div>
+        <div style="padding: 1.5rem; border-top: 1px solid #eee; margin-top: auto;">
+            <div style="display: flex; justify-content: space-between; font-size: 1.3rem; font-weight: bold; margin-bottom: 1rem;">
+                <span>Total:</span>
+                <span id="cart-total">EGP 0.00</span>
+            </div>
+            <button onclick="checkout()" class="btn btn-primary" style="width: 100%; padding: 16px;">Proceed to Checkout</button>
+            <button onclick="clearCart()" class="btn" style="width: 100%; margin-top: 10px; background: #f44336; color: white;">Empty Cart</button>
+        </div>
+    </div>
+
+    <!-- Product Modal -->
+    <div id="product-modal" class="modal">
+        <div class="modal-content">
+            <div style="padding: 1.5rem; display: flex; justify-content: flex-end;">
+                <button onclick="closeModal()" style="background:none;border:none;font-size:2rem;cursor:pointer;">&times;</button>
+            </div>
+            <div id="modal-body" style="padding: 0 2rem 2rem;"></div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" class="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toast-text"></span>
+    </div>
+
+    <!-- Loading -->
+    <div class="loading" id="loading">
+        <i class="fas fa-spinner fa-spin" style="font-size: 3rem; color: var(--primary);"></i>
+    </div>
+
+    <script>
+        // Data initialization
+        let products = [];
+        let categories = [];
+        let cart = [];
+        let favorites = [];
+        
+        // Default products
+        function initDefaultData() {
+            // Categories
+            if (!localStorage.getItem('categories')) {
+                categories = [
+                    { id: 1, name: 'Medicines', icon: 'fas fa-pills' },
+                    { id: 2, name: 'Vitamins', icon: 'fas fa-capsules' },
+                    { id: 3, name: 'Skin Care', icon: 'fas fa-hand-sparkles' },
+                    { id: 4, name: 'Baby Care', icon: 'fas fa-baby' },
+                    { id: 5, name: 'Medical Equipment', icon: 'fas fa-stethoscope' }
+                ];
+                localStorage.setItem('categories', JSON.stringify(categories));
+            } else {
+                categories = JSON.parse(localStorage.getItem('categories'));
+            }
+            
+            // Products
+            if (!localStorage.getItem('products') || JSON.parse(localStorage.getItem('products')).length === 0) {
+                products = [
+                    {
+                        id: 1,
+                        name: "Panadol Extra",
+                        description: "Effective pain relief and fever reducer.",
+                        category: "Medicines",
+                        price: 45,
+                        oldPrice: 55,
+                        discount: 18,
+                        stock: 120,
+                        image: "https://picsum.photos/id/20/300/300",
+                        featured: true,
+                        bestSeller: true,
+                        offer: true
+                    },
+                    {
+                        id: 2,
+                        name: "Vitamin D3 1000IU",
+                        description: "Supports bone health and immunity.",
+                        category: "Vitamins",
+                        price: 85,
+                        oldPrice: 95,
+                        discount: 11,
+                        stock: 80,
+                        image: "https://picsum.photos/id/201/300/300",
+                        featured: true,
+                        bestSeller: false,
+                        offer: false
+                    },
+                    {
+                        id: 3,
+                        name: "Cetaphil Gentle Cleanser",
+                        description: "Daily facial cleanser for sensitive skin.",
+                        category: "Skin Care",
+                        price: 120,
+                        oldPrice: 150,
+                        discount: 20,
+                        stock: 45,
+                        image: "https://picsum.photos/id/251/300/300",
+                        featured: false,
+                        bestSeller: true,
+                        offer: true
+                    },
+                    {
+                        id: 4,
+                        name: "Baby Diapers Size 4",
+                        description: "Premium comfort and protection for babies.",
+                        category: "Baby Care",
+                        price: 220,
+                        oldPrice: 250,
+                        discount: 12,
+                        stock: 65,
+                        image: "https://picsum.photos/id/180/300/300",
+                        featured: true,
+                        bestSeller: true,
+                        offer: false
+                    },
+                    {
+                        id: 5,
+                        name: "Digital Blood Pressure Monitor",
+                        description: "Accurate and easy to use BP monitor.",
+                        category: "Medical Equipment",
+                        price: 450,
+                        oldPrice: 520,
+                        discount: 13,
+                        stock: 18,
+                        image: "https://picsum.photos/id/1074/300/300",
+                        featured: false,
+                        bestSeller: false,
+                        offer: true
+                    }
+                ];
+                localStorage.setItem('products', JSON.stringify(products));
+            } else {
+                products = JSON.parse(localStorage.getItem('products'));
+            }
+            
+            // Cart & Favorites
+            if (localStorage.getItem('cart')) cart = JSON.parse(localStorage.getItem('cart'));
+            if (localStorage.getItem('favorites')) favorites = JSON.parse(localStorage.getItem('favorites'));
+            
+            // Theme
+            if (localStorage.getItem('theme') === 'dark') {
+                document.body.classList.add('dark');
+            }
+        }
+        
+        function saveData() {
+            localStorage.setItem('products', JSON.stringify(products));
+            localStorage.setItem('cart', JSON.stringify(cart));
+            localStorage.setItem('favorites', JSON.stringify(favorites));
+        }
+        
+        // Render Categories
+        function renderCategories() {
+            const container = document.getElementById('categories-grid');
+            container.innerHTML = '';
+            
+            categories.forEach(cat => {
+                const div = document.createElement('div');
+                div.className = 'category-card';
+                div.innerHTML = `
+                    <i class="${cat.icon}"></i>
+                    <h3>${cat.name}</h3>
+                `;
+                div.onclick = () => {
+                    document.getElementById('category-filter').value = cat.name;
+                    filterProducts();
+                    document.getElementById('shop').scrollIntoView({ behavior: 'smooth' });
+                };
+                container.appendChild(div);
+            });
+        }
+        
+        // Render Products
+        function renderProducts(filteredProducts, containerId) {
+            const container = document.getElementById(containerId);
+            container.innerHTML = '';
+            
+            filteredProducts.forEach(product => {
+                const discount = product.oldPrice ? Math.round(((product.oldPrice - product.price) / product.oldPrice) * 100) : 0;
+                
+                const card = document.createElement('div');
+                card.className = 'product-card';
+                card.innerHTML = `
+                    <div class="product-img">
+                        <img src="${product.image}" alt="${product.name}">
+                        ${discount > 0 ? `<div class="discount-badge">-${discount}%</div>` : ''}
+                    </div>
+                    <div class="product-info">
+                        <div class="product-name">${product.name}</div>
+                        <div class="product-desc">${product.description}</div>
+                        <div class="product-price">
+                            <span class="current-price">EGP ${product.price}</span>
+                            ${product.oldPrice ? `<span class="old-price">EGP ${product.oldPrice}</span>` : ''}
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; font-size: 0.85rem;">
+                            <span style="color: ${product.stock > 10 ? 'var(--secondary)' : '#f44336'}">
+                                ${product.stock > 0 ? 'In Stock' : 'Out of Stock'}
+                            </span>
+                            ${product.stock <= 20 && product.stock > 0 ? '<span style="color:#f57c00">Low Stock</span>' : ''}
+                        </div>
+                        <div class="product-actions">
+                            <button onclick="addToCart(${product.id}); event.stopImmediatePropagation()" class="btn btn-add">Add to Cart</button>
+                            <button onclick="toggleFavorite(${product.id}); event.stopImmediatePropagation()" class="btn-fav">
+                                <i class="fas fa-heart ${favorites.includes(product.id) ? 'text-red-500' : ''}"></i>
+                            </button>
+                        </div>
+                        <button onclick="showProductDetails(${product.id}); event.stopImmediatePropagation()" style="margin-top: 10px; width: 100%; padding: 8px; background: #f1f1f1; border: none; border-radius: 8px; cursor: pointer;">Quick View</button>
+                    </div>
+                `;
+                
+                // Click anywhere on card to view details except buttons
+                card.addEventListener('click', (e) => {
+                    if (!e.target.closest('button')) {
+                        showProductDetails(product.id);
+                    }
+                });
+                
+                container.appendChild(card);
+            });
+            
+            if (filteredProducts.length === 0) {
+                container.innerHTML = `<p style="grid-column: 1 / -1; text-align: center; padding: 3rem; color: #888;">No products found.</p>`;
+            }
+        }
+        
+        function filterProducts() {
+            const searchTerm = document.getElementById('search-input').value.toLowerCase();
+            const categoryFilter = document.getElementById('category-filter').value;
+            const sortOption = document.getElementById('sort-select').value;
+            
+            let filtered = products.filter(p => {
+                const matchesSearch = p.name.toLowerCase().includes(searchTerm) || 
+                                     p.description.toLowerCase().includes(searchTerm);
+                const matchesCategory = !categoryFilter || p.category === categoryFilter;
+                return matchesSearch && matchesCategory && p.stock > 0;
+            });
+            
+            // Sort
+            if (sortOption === 'price-low') {
+                filtered.sort((a, b) => a.price - b.price);
+            } else if (sortOption === 'price-high') {
+                filtered.sort((a, b) => b.price - a.price);
+            } else {
+                filtered.sort((a, b) => a.name.localeCompare(b.name));
+            }
+            
+            renderProducts(filtered, 'products-grid');
+        }
+        
+        // Show product details
+        function showProductDetails(id) {
+            const product = products.find(p => p.id === id);
+            if (!product) return;
+            
+            const modalBody = document.getElementById('modal-body');
+            const discount = product.oldPrice ? Math.round(((product.oldPrice - product.price) / product.oldPrice) * 100) : 0;
+            
+            modalBody.innerHTML = `
+                <div style="display: flex; gap: 2rem; flex-wrap: wrap;">
+                    <div style="flex: 1; min-width: 280px;">
+                        <img src="${product.image}" style="width: 100%; border-radius: 12px;" alt="${product.name}">
+                    </div>
+                    <div style="flex: 1; min-width: 280px;">
+                        <h2 style="margin-bottom: 1rem;">${product.name}</h2>
+                        <p style="margin-bottom: 1.5rem; color: #555;">${product.description}</p>
+                        
+                        <div style="margin-bottom: 1.5rem;">
+                            <div style="font-size: 2rem; font-weight: bold; color: var(--secondary);">EGP ${product.price}</div>
+                            ${product.oldPrice ? `<div style="text-decoration: line-through; color: #888;">EGP ${product.oldPrice}</div>` : ''}
+                        </div>
+                        
+                        <div style="margin-bottom: 1.5rem;">
+                            <strong>Category:</strong> ${product.category}<br>
+                            <strong>Stock:</strong> ${product.stock} units
+                        </div>
+                        
+                        <div style="display: flex; gap: 12px;">
+                            <button onclick="addToCart(${product.id}); closeModal()" class="btn btn-primary" style="flex:1;">Add to Cart</button>
+                            <button onclick="toggleFavorite(${product.id});" class="btn-fav" style="width:55px;">
+                                <i class="fas fa-heart ${favorites.includes(product.id) ? 'text-red-500' : ''}"></i>
+                            </button>
+                        </div>
+                        
+                        <a href="https://wa.me/201223278729?text=Hi,%20I%20want%20to%20buy%20${encodeURIComponent(product.name)}" 
+                           target="_blank" 
+                           class="btn" 
+                           style="margin-top: 15px; width: 100%; background: #25D366; color: white; display: flex; align-items: center; justify-content: center; gap: 8px;">
+                            <i class="fab fa-whatsapp"></i> Buy ${product.name} now on WhatsApp
+                        </a>
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('product-modal').style.display = 'flex';
+        }
+        
+        function closeModal() {
+            document.getElementById('product-modal').style.display = 'none';
+        }
+        
+        // Cart functions
+        function addToCart(id) {
+            const product = products.find(p => p.id === id);
+            if (!product || product.stock <= 0) return;
+            
+            const existing = cart.find(item => item.id === id);
+            
+            if (existing) {
+                existing.quantity = (existing.quantity || 1) + 1;
+            } else {
+                cart.push({
+                    ...product,
+                    quantity: 1
+                });
+            }
+            
+            saveData();
+            updateCartCount();
+            showToast(`${product.name} added to cart!`);
+        }
+        
+        function updateCartCount() {
+            let count = 0;
+            cart.forEach(item => count += item.quantity || 1);
+            document.getElementById('cart-count').textContent = count;
+        }
+        
+        function toggleCart() {
+            const sidebar = document.getElementById('cart-sidebar');
+            sidebar.classList.toggle('open');
+            renderCart();
+        }
+        
+        function renderCart() {
+            const container = document.getElementById('cart-items');
+            container.innerHTML = '';
+            
+            if (cart.length === 0) {
+                container.innerHTML = `<p style="text-align:center; padding: 3rem 1rem; color:#888;">Your cart is empty</p>`;
+                document.getElementById('cart-total').textContent = 'EGP 0.00';
+                return;
+            }
+            
+            let total = 0;
+            
+            cart.forEach((item, index) => {
+                const itemTotal = item.price * (item.quantity || 1);
+                total += itemTotal;
+                
+                const div = document.createElement('div');
+                div.style = "display: flex; gap: 12px; margin-bottom: 20px; padding-bottom: 15px; border-bottom: 1px solid #eee;";
+                div.innerHTML = `
+                    <img src="${item.image}" style="width: 70px; height: 70px; object-fit: cover; border-radius: 8px;">
+                    <div style="flex: 1;">
+                        <div style="font-weight: 600;">${item.name}</div>
+                        <div style="color: #666; font-size: 0.9rem;">EGP ${item.price} × ${item.quantity || 1}</div>
+                        <div style="margin-top: 8px;">
+                            <button onclick="changeCartQty(${index}, -1)" style="padding: 3px 10px;">-</button>
+                            <span style="margin: 0 10px;">${item.quantity || 1}</span>
+                            <button onclick="changeCartQty(${index}, 1)" style="padding: 3px 10px;">+</button>
+                        </div>
+                    </div>
+                    <div style="text-align: right;">
+                        <div style="font-weight: bold;">EGP ${itemTotal}</div>
+                        <button onclick="removeFromCart(${index})" style="color: #f44336; margin-top: 12px; background: none; border: none; cursor: pointer;">Remove</button>
+                    </div>
+                `;
+                container.appendChild(div);
+            });
+            
+            document.getElementById('cart-total').textContent = `EGP ${total}`;
+            document.getElementById('sidebar-cart-count').textContent = cart.length;
+        }
+        
+        function changeCartQty(index, change) {
+            const item = cart[index];
+            if (!item) return;
+            
+            item.quantity = (item.quantity || 1) + change;
+            if (item.quantity < 1) item.quantity = 1;
+            
+            saveData();
+            renderCart();
+            updateCartCount();
+        }
+        
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            saveData();
+            renderCart();
+            updateCartCount();
+        }
+        
+        function clearCart() {
+            if (confirm('Clear entire cart?')) {
+                cart = [];
+                saveData();
+                renderCart();
+                updateCartCount();
+                toggleCart();
+            }
+        }
+        
+        function checkout() {
+            if (cart.length === 0) return;
+            
+            const total = cart.reduce((sum, item) => sum + item.price * (item.quantity || 1), 0);
+            
+            // Simulate order
+            const order = {
+                id: Date.now(),
+                customerName: "Guest Customer",
+                phone: "+201223278729",
+                address: "123 Main Street, Cairo",
+                products: [...cart],
+                totalPrice: total,
+                date: new Date().toISOString(),
+                status: "Pending"
+            };
+            
+            let orders = JSON.parse(localStorage.getItem('orders') || '[]');
+            orders.push(order);
+            localStorage.setItem('orders', JSON.stringify(orders));
+            
+            showToast('Order placed successfully! (Demo)');
+            
+            cart = [];
+            saveData();
+            updateCartCount();
+            toggleCart();
+            
+            // WhatsApp simulation
+            setTimeout(() => {
+                window.open(`https://wa.me/201223278729?text=Thank%20you%20for%20your%20order%20at%20Dr.%20Mina%20Gaballah%20Pharmacy!`, '_blank');
+            }, 800);
+        }
+        
+        // Favorites
+        function toggleFavorite(id) {
+            if (favorites.includes(id)) {
+                favorites = favorites.filter(favId => favId !== id);
+            } else {
+                favorites.push(id);
+            }
+            saveData();
+            showToast('Favorites updated');
+            // Refresh current view
+            filterProducts();
+        }
+        
+        function showFavorites() {
+            const favProducts = products.filter(p => favorites.includes(p.id));
+            if (favProducts.length === 0) {
+                showToast("No favorites yet!");
+                return;
+            }
+            renderProducts(favProducts, 'products-grid');
+            document.getElementById('shop').scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        // Toast
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-text').textContent = message;
+            toast.style.display = 'flex';
+            
+            setTimeout(() => {
+                toast.style.display = 'none';
+            }, 2800);
+        }
+        
+        // Dark Mode
+        function toggleDarkMode() {
+            document.body.classList.toggle('dark');
+            const isDark = document.body.classList.contains('dark');
+            localStorage.setItem('theme', isDark ? 'dark' : 'light');
+        }
+        
+        // Contact Form
+        function handleContact(e) {
+            e.preventDefault();
+            showToast("Message sent! We'll reply soon.");
+            e.target.reset();
+        }
+        
+        // Initialize everything
+        function initialize() {
+            initDefaultData();
+            renderCategories();
+            
+            // Populate category filter
+            const catFilter = document.getElementById('category-filter');
+            categories.forEach(cat => {
+                const opt = document.createElement('option');
+                opt.value = cat.name;
+                opt.textContent = cat.name;
+                catFilter.appendChild(opt);
+            });
+            
+            filterProducts();
+            
+            // Render other sections
+            const featured = products.filter(p => p.featured);
+            renderProducts(featured, 'bestsellers-grid');
+            
+            const offers = products.filter(p => p.offer);
+            renderProducts(offers, 'offers-grid');
+            
+            updateCartCount();
+            
+            // Keyboard shortcuts
+            document.addEventListener('keydown', (e) => {
+                if (e.key === "Escape") {
+                    const modal = document.getElementById('product-modal');
+                    if (modal.style.display === 'flex') closeModal();
+                    else {
+                        const sidebar = document.getElementById('cart-sidebar');
+                        if (sidebar.classList.contains('open')) toggleCart();
+                    }
+                }
+            });
+            
+            console.log('%cDr. Mina Gaballah Pharmacy loaded successfully!', 'color: #43a047; font-size: 14px;');
+        }
+        
+        window.onload = initialize;
+    </script>
+</body>
+</html>
